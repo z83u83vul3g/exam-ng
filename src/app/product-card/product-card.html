@@ -1,0 +1,8 @@
+<div class="product">
+    square area is: {{side() ** 2}}<br>
+    @if('discount' in product()){
+        <span class="red">特價中</span>  
+    }
+    {{ tw`prefix${price() | number}suffix` }}
+</div>
+<button type="button" (click)="void save()">save</button>
