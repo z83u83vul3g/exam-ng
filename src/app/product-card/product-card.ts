@@ -14,7 +14,8 @@ export class ProductCard {
   readonly product = input.required<Product>();
   protected side = signal(2);
   protected price = signal(1200);
-    protected tw(strings: TemplateStringsArray, ...values: unknown[]): string {
+
+  protected tw(strings: TemplateStringsArray, ...values: unknown[]): string {
     return strings.reduce((acc, s, i) => {
       const v = values[i];
       if (v === undefined) return acc + s;
