@@ -14,8 +14,12 @@ export class ProductCard {
   readonly product = input.required<Product>();
   protected side = signal(2);
   protected price = signal(1200);
-  protected tw(content: TemplateStringsArray, ...args: any[]){
-    // content 由 args 隔開
-    return `NT$ ${args[0]} / 件`
+    protected tw(strings: TemplateStringsArray, ...values: unknown[]): string {
+    return strings.reduce((acc, s, i) => {
+      const v = values[i];
+      if (v === undefined) return acc + s;
+      const text = typeof v === 'number' ? v.toLocaleString('zh-TW') : String(v);
+      return acc + s + text;
+    }, '');
   }
 }

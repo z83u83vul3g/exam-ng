@@ -3,6 +3,6 @@
     @if('discount' in product()){
         <span class="red">特價中</span>  
     }
-    {{ tw`prefix${price() | number}suffix` }}
+    {{ tw`NT$ ${price() | number} / 件` }}
 </div>
 <button type="button" (click)="void save()">save</button>
