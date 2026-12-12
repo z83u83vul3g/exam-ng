@@ -9,6 +9,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes), provideClientHydration(withEventReplay()),
-    ...(isDevMode() ? [provideCheckNoChangesConfig({exhaustive: false})] : [])
+    ...(isDevMode() ? [provideCheckNoChangesConfig({exhaustive: true, interval: 1000})] : [])
   ]
 };
