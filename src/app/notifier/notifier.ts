@@ -1,4 +1,4 @@
-import { Component, createComponent, inject, signal, inputBinding, outputBinding, EnvironmentInjector } from '@angular/core';
+import { Component, createComponent, inject, signal, inputBinding, outputBinding, EnvironmentInjector, twoWayBinding, ViewContainerRef } from '@angular/core';
 import { Alert } from '../alert/alert';
 import { Tooltip } from '../tooltip';
 
@@ -10,13 +10,14 @@ import { Tooltip } from '../tooltip';
 })
 export class Notifier {
   private msg = signal('Hello World!');
+  private vcr = inject(ViewContainerRef);
   private isOpen = signal(true);
   show() {
-    createComponent(Alert, {
+    this.vcr.createComponent(Alert, {
       bindings: [
         inputBinding("type", () => 'warning'),
         inputBinding("message", () => this.msg()),
-        inputBinding("open", () => () => this.isOpen()),
+        twoWayBinding("open", this.isOpen),
         outputBinding("closed", () => {
           console.log('closed');
           this.isOpen.set(false);
