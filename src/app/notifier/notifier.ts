@@ -1,4 +1,4 @@
-import { Component, createComponent, inject, signal, inputBinding, EnvironmentInjector } from '@angular/core';
+import { Component, createComponent, inject, signal, inputBinding, outputBinding, EnvironmentInjector } from '@angular/core';
 import { Alert } from '../alert/alert';
 import { Tooltip } from '../tooltip';
 
@@ -17,7 +17,7 @@ export class Notifier {
         inputBinding("type", () => 'warning'),
         inputBinding("message", () => this.msg()),
         inputBinding("open", () => () => this.isOpen()),
-        inputBinding("closed", () => {
+        outputBinding("closed", () => {
           console.log('closed');
           this.isOpen.set(false);
         }),
