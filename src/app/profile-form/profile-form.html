@@ -1,0 +1,19 @@
+<form
+    [formGroup]="form"
+    #formRef="ngForm"
+>
+    <div>
+        <label>Name</label>
+        <input [formControl]="form.controls.name" />
+    </div>
+
+    <div>
+        <label for="email">Email</label>
+        <input type="text">
+    </div>
+    <div>
+        <label for="phone">phone</label>
+        <input type="text">
+    </div>
+    <button (click)="clear(formRef)">reset</button>
+</form>
