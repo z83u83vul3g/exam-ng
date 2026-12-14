@@ -5,7 +5,7 @@ import { legacyRoutes } from "./legacy/legacy.route";
 import { productRoutes } from "./product/product.route";
 import { Members } from "./members/members";
 
-export const Practice4_3: Routes = [
+export const practice4_3Routes: Routes = [
     ...legacyRoutes,
     ...productRoutes,
     {
