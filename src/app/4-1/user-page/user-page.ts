@@ -1,7 +1,8 @@
-import { HttpClient, httpResource } from '@angular/common/http';
+import { HttpClient, HttpContext, httpResource } from '@angular/common/http';
 import { Component, inject, input, resource, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import * as z from 'zod';
+import { SKIP_SPINNER } from './model';
 
 type User = z.infer<typeof UserSchema>;
 const UserSchema = z.object({
@@ -22,7 +23,7 @@ export class UserPage {
   // (a)
   readonly posts = resource({
     params: () => ({ page: this.page() }),
-    stream: ({ params }) => fetch(`/api/posts?page=${params.page}`).then(r => r.json())
+    loader: ({ params }) => fetch(`/api/posts?page=${params.page}`).then(r => r.json())
   });
 
   // (b)
@@ -39,7 +40,12 @@ export class UserPage {
      * 追問answer: 這邊改成傳入一個 arrow function 後，httpResource 會在每次呼叫時重新計算 URL
      這樣可以確保在 id 改變時能夠正確地重新載入使用者資料。
      */
-    () => `/api/users/${this.id()}`,
+    () => {
+      return {
+        url: `/api/users/${this.id()}`,
+        context: new HttpContext().set(SKIP_SPINNER, true) 
+      }
+    },
     // 改成傳入方法本身
     { parse: UserSchema.parse }
   );
