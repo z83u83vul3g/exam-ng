@@ -1,5 +1,6 @@
 <form
     [formGroup]="form"
+    (ngSubmit)="submit()"
     #formRef="ngForm"
 >
     <div>
@@ -15,5 +16,5 @@
         <label for="phone">phone</label>
         <input type="text">
     </div>
-    <button (click)="clear(formRef)">reset</button>
+    <button type="button" (click)="clear(formRef)">reset</button>
 </form>

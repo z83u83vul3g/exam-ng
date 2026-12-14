@@ -13,13 +13,14 @@ import { FormBuilder, FormGroupDirective, FormsModule, ReactiveFormsModule } fro
 export class ProfileForm {
 
   private readonly formBuilder = inject(FormBuilder);
-  form = this.formBuilder.group({
+  private readonly initFormValue = {
     name: '',
     address: this.formBuilder.group({
       street: '',
       city: '',
     })
-  });
+  };
+  form = this.formBuilder.group(this.initFormValue);
 
   submit(){
     this.form.markAllAsDirty();
@@ -27,7 +28,7 @@ export class ProfileForm {
   }
 
   clear(formGroupDir: FormGroupDirective){
-    formGroupDir.resetForm(undefined, { emitEvent: false });
+    formGroupDir.resetForm(this.initFormValue, { emitEvent: false });
   }
 
 }
