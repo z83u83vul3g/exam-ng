@@ -3,6 +3,7 @@ import { LegacyApi } from "./legacy-api";
 import { inject } from "@angular/core";
 import { legacyRoutes } from "./legacy/legacy.route";
 import { productRoutes } from "./product/product.route";
+import { Members } from "./members/members";
 
 export const Practice4_3: Routes = [
     ...legacyRoutes,
@@ -21,7 +22,8 @@ export const Practice4_3: Routes = [
                     members: (snapshot: ActivatedRouteSnapshot) => {
                         return inject(LegacyApi).getMembers(snapshot.data['teams'][0].id)
                     }
-                }
+                },
+                component: Members
             }
         ]
     }
