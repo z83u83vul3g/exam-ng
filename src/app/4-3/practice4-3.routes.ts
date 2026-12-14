@@ -1,8 +1,12 @@
 import { ActivatedRouteSnapshot, Routes } from "@angular/router";
 import { LegacyApi } from "./legacy-api";
 import { inject } from "@angular/core";
+import { legacyRoutes } from "./legacy/legacy.route";
+import { productRoutes } from "./product/product.route";
 
 export const Practice4_3: Routes = [
+    ...legacyRoutes,
+    ...productRoutes,
     {
         path: 'teams',
         resolve: {
