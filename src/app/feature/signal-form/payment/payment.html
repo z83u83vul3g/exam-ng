@@ -1,0 +1,32 @@
+<form [formRoot]="f">
+  <section>
+    <label for="payment-type">Payment Type:</label>
+
+    <select id="payment-type" [formField]="f.paymentType">
+      <option value="">Select a method...</option>
+      <option value="credit">Credit Card</option>
+      <option value="paypal">Payment Service</option>
+    </select>
+
+    @if (f.paymentType().invalid() && f.paymentType().touched()) {
+    <p class="error">
+      @for (error of f.paymentType().errors(); track error.kind) {
+      <span>{{ error.message }}</span>
+      }
+    </p>
+    }
+  </section>
+
+  <button [disabled]="f().invalid()">
+    @if (f().submitting()) {
+    Sending...
+    } @else {
+    Send
+    }
+  </button>
+</form>
+@if(api.isLoading()){
+  loading...
+}@else{
+  {{'message is: '+ (api.value() | json)}}
+}
